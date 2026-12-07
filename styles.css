@@ -549,3 +549,54 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+.booking-modal[hidden] {
+  display: none;
+}
+
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(20, 28, 22, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.booking-modal-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.booking-modal-card h2 {
+  margin: 0 0 0.75rem;
+  color: #4f6348;
+  font-size: 1.4rem;
+}
+
+.booking-modal-card p {
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+  color: #242926;
+}
+
+.booking-modal-card .btn-primary {
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.75rem;
+  background: #4f6348;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.booking-modal-card .btn-primary:hover {
+  opacity: 0.92;
+}
