@@ -53,6 +53,18 @@
         </label>
         <button type="submit" class="button" style="cursor: pointer;">Odoslať rezerváciu</button>
       </form>
+      <label style="display: block; margin-top: 1rem;">
+          Preferovaný čas:<br />
+          <select name="cas" required style="width: 100%; padding: 0.5rem; margin-top: 0.25rem;">
+            <option value="">-- Vyberte čas --</option>
+            <option value="08:00">08:00</option>
+            <option value="09:30">09:30</option>
+            <option value="11:00">11:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:30">14:30</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </label>
       <section class="booked-slots" aria-labelledby="booked-slots-title">
         <h2 id="booked-slots-title">Obsadené termíny</h2>
         <p class="booked-slots-hint">Prehľad aktuálne rezervovaných termínov v salóne:</p>
