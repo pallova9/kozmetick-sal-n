@@ -647,3 +647,64 @@ button:focus-visible {
   color: #ffffff !important;
   font-weight: 600 !important;
 }
+.booked-slots {
+  margin-top: 2.5rem;
+  max-width: 560px;
+}
+
+.booked-slots h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #4f6348;
+}
+
+.booked-slots-hint {
+  margin: 0.35rem 0 1rem;
+  font-size: 0.95rem;
+  color: #5b635e;
+}
+
+.booked-slots-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.booked-slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  background: #f6f8f6;
+  border: 1px solid rgba(79, 99, 72, 0.22);
+}
+
+.booked-slot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.booked-slot-info strong {
+  color: #242926;
+}
+
+.booked-slot-info span {
+  font-size: 0.92rem;
+  color: #4a524d;
+}
+
+.booked-badge {
+  flex-shrink: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: #fde8e8;
+  color: #9b2c2c;
+  border: 1px solid #f8b4b4;
+}
