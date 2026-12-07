@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       return "";
     };
-
+const cas = getVal(['select[name="cas"]', '[name="cas"]', '[name="time"]', "#cas", "#time", 'input[type="time"]']);
     const meno = getVal(['[name="meno"]', '[name="name"]', "#meno", "#name", 'input[type="text"]']) || "zákazníčka";
     const procedura = getVal(['[name="sluzba"]', '[name="procedura"]', '[name="service"]', "#sluzba", "#procedura", "select"]) || "zvolenú procedúru";
     const rawDatum = getVal(['[name="datum"]', '[name="date"]', "#datum", "#date", 'input[type="date"]']);
