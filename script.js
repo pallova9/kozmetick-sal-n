@@ -1,28 +1,3 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const siteNav = document.querySelector(".site-nav");
-
-if (menuToggle && siteNav) {
-  const closeMenu = () => {
-    siteNav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  };
-
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") !== "true";
-    siteNav.classList.toggle("is-open", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  });
-}
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#rezervacia-form, form");
   const modal = document.querySelector("#booking-confirmation");
@@ -40,7 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${day}. ${month}. ${year}`;
   };
 
-  // Predvyplnené ukážkové termíny + uložené z prehliadača
   const defaultBookings = [
     { procedura: "Ošetrenie pleti", termin: "12. 12. 2026 o 10:00", meno: "Rezervované" },
     { procedura: "Úprava obočia", termin: "14. 12. 2026 o 14:30", meno: "Rezervované" }
@@ -79,31 +53,25 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const getVal = (selectors) => {
-      for (const sel of selectors) {
-        const el = form.querySelector(sel);
-        if (el && el.value && el.value.trim() !== "") {
-          return el.value.trim();
-        }
-      }
-      return "";
-    };
-const cas = getVal(['select[name="cas"]', '[name="cas"]', '[name="time"]', "#cas", "#time", 'input[type="time"]']);
-    const meno = getVal(['[name="meno"]', '[name="name"]', "#meno", "#name", 'input[type="text"]']) || "zákazníčka";
-    const procedura = getVal(['[name="sluzba"]', '[name="procedura"]', '[name="service"]', "#sluzba", "#procedura", "select"]) || "zvolenú procedúru";
-    const rawDatum = getVal(['[name="datum"]', '[name="date"]', "#datum", "#date", 'input[type="date"]']);
-    const cas = getVal(['[name="cas"]', '[name="time"]', "#cas", "#time", 'input[type="time"]']);
+    const menoInput = form.querySelector('[name="meno"], [name="name"], #meno, #name, input[type="text"]');
+    const sluzbaSelect = form.querySelector("select:not([name='cas'])");
+    const datumInput = form.querySelector('[name="datum"], [name="date"], #datum, #date, input[type="date"]');
+    const casSelect = form.querySelector('select[name="cas"], [name="cas"], [name="time"], #cas, #time, input[type="time"]');
+
+    const meno = menoInput && menoInput.value.trim() ? menoInput.value.trim() : "zákazníčka";
+    const procedura = sluzbaSelect && sluzbaSelect.value.trim() ? sluzbaSelect.value.trim() : "zvolenú procedúru";
+    const rawDatum = datumInput && datumInput.value ? datumInput.value.trim() : "";
+    const cas = casSelect && casSelect.value ? casSelect.value.trim() : "";
 
     const datumSK = formatDatumSK(rawDatum);
     const terminText = datumSK && cas ? `${datumSK} o ${cas}` : (cas || datumSK || "zvolený termín");
 
-    // Uloženie nového booknutého termínu na začiatok zoznamu
     const current = loadBookings();
     current.unshift({ procedura, termin: terminText, meno });
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
     } catch {
-      // ignorovať pri anonymnom režime
+      // ignorovať v anonymnom režime
     }
     renderBookings();
 
